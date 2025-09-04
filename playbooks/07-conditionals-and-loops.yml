@@ -1,0 +1,28 @@
+- hosts: qa
+  vars:
+    system: "Windows"
+    colour: "Red"
+    new_var: "{{ansible_system}}"
+  tasks:
+    - debug: var=ansible_system
+    - debug: var=colour
+      when: system == "Linux"
+    - debug: var=colour
+      when: new_var == "Linux"
+    - debug: var=new_var
+    - debug: var=item.footballTeam
+      with_items:
+      - name: Emile
+        footballTeam: Arsenal
+      - name: Nicholas
+        footballTeam: Arsenal
+      - name: Avkaran
+        footballTeam: Liverpool
+      - name: Yuktha
+        footballTeam: Man Utd
+      - name: Charlie
+        footballTeam: Man Utd
+      - name: Israel
+        footballTeam: Man City
+      - name: Mohamed
+        footballTeam: Man City
